@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CheckCircle, Loader2, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-// DataLayer for analytics — un seul event `lp_form_submit`
+// DataLayer for analytics — un seul event `form_submit`
 declare global {
   interface Window {
     dataLayer: any[];
@@ -96,7 +96,7 @@ const QuoteForm = ({ variant = 'full', formLocation = 'default', className = '' 
       if (typeof window !== 'undefined') {
         if (!window.dataLayer) window.dataLayer = [];
         window.dataLayer.push({
-          event: 'lp_form_submit',
+          event: 'form_submit',
           form_name: 'contact',
           form_location: formLocation,
           form_variant: variant,

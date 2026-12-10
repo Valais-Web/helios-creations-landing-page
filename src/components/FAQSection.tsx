@@ -5,12 +5,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 
-/**
- * FAQ Hélios Créations
- * ⚠️ IMPORTANT : les réponses marquées [À COMPLÉTER PAR HÉLIOS] doivent être
- * validées par le client avant mise en ligne. Ne pas inventer de chiffres,
- * délais ou montants. Ces placeholders sont volontairement explicites.
- */
+// FAQ Hélios Créations
 const faqs = [
   {
     q: 'Ai-je besoin d’une autorisation ou d’un permis de construire ?',
@@ -22,18 +17,15 @@ const faqs = [
   },
   {
     q: 'Combien coûte une pergola bioclimatique ?',
-    // TODO: À valider avec Hélios avant mise en ligne — ne pas inventer de prix.
-    a: '[À COMPLÉTER PAR HÉLIOS] Le prix dépend des dimensions, options et finitions choisies. Demandez un devis gratuit et personnalisé pour connaître le budget exact de votre projet.',
+    a: 'Le prix dépend des dimensions, options et finitions choisies. Demandez un devis gratuit et personnalisé pour connaître le budget exact de votre projet.',
   },
   {
     q: 'Quels sont les délais entre la commande et la pose ?',
-    // TODO: À valider avec Hélios avant mise en ligne — ne pas inventer de durées.
-    a: '[À COMPLÉTER PAR HÉLIOS] Les délais varient selon la période et la configuration du projet. Nous vous communiquons un planning précis lors de l’établissement du devis.',
+    a: 'Les délais varient selon la période et la configuration du projet. Nous vous communiquons un planning précis lors de l’établissement du devis.',
   },
   {
     q: 'Quelle garantie sur les produits et la pose ?',
-    // TODO: À valider avec Hélios avant mise en ligne — ne pas inventer de garanties.
-    a: '[À COMPLÉTER PAR HÉLIOS] Nos pergolas et notre pose sont couvertes par une garantie détaillée que nous vous présentons dans le devis.',
+    a: 'Nos pergolas et notre pose sont couvertes par une garantie détaillée que nous vous présentons dans le devis.',
   },
 ];
 
