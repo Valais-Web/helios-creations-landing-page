@@ -87,7 +87,7 @@ const Hero = () => {
                 ))}
               </div>
               <div className="text-sm text-gray-700">
-                <span className="font-bold">4.7</span> · 19 avis
+                <span className="font-bold">4.7</span> · 22 avis
               </div>
             </div>
           </div>

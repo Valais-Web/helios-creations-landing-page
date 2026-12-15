@@ -1,7 +1,7 @@
 import { Star, Award, MapPin, Home } from 'lucide-react';
 
 const items = [
-  { icon: Star, label: 'Note Google 4.7', sub: '19 avis clients' },
+  { icon: Star, label: 'Note Google 4.7', sub: '22 avis clients' },
   { icon: Award, label: '15+ ans d’expérience', sub: 'Pergolas bioclimatiques' },
   { icon: MapPin, label: 'Suisse romande', sub: 'Intervention dans toute la région' },
   { icon: Home, label: 'Entreprise familiale', sub: 'Suivi personnalisé' },
