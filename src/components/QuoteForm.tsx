@@ -9,6 +9,10 @@ declare global {
   }
 }
 
+// Formulaire Netlify propre à la nouvelle page (/pergola). Doit correspondre au formulaire
+// caché `contact-pergola` déclaré dans index.html. L'ancienne page garde `contact` (Zapier).
+const FORM_NAME = 'contact-pergola';
+
 type Variant = 'full' | 'compact';
 
 interface QuoteFormProps {
@@ -85,19 +89,25 @@ const QuoteForm = ({ variant = 'full', formLocation = 'default', className = '' 
 
     try {
       // 1. Netlify Forms
-      const netlifyPayload = { 'form-name': 'contact', ...formData };
-      await fetch('/', {
+      const netlifyPayload = {
+        'form-name': FORM_NAME,
+        ...formData,
+        form_location: formLocation,
+      };
+      const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encode(netlifyPayload),
       });
+      // Sans ce contrôle, un refus de Netlify afficherait quand même le message de succès.
+      if (!response.ok) throw new Error(`Netlify Forms a répondu ${response.status}`);
 
       // 2. DataLayer — UN SEUL event unifié
       if (typeof window !== 'undefined') {
         if (!window.dataLayer) window.dataLayer = [];
         window.dataLayer.push({
           event: 'form_submit',
-          form_name: 'contact',
+          form_name: FORM_NAME,
           form_location: formLocation,
           form_variant: variant,
           form_data: { ...formData },
@@ -151,7 +161,7 @@ const QuoteForm = ({ variant = 'full', formLocation = 'default', className = '' 
 
   return (
     <form
-      name="contact"
+      name={FORM_NAME}
       method="POST"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
@@ -160,7 +170,7 @@ const QuoteForm = ({ variant = 'full', formLocation = 'default', className = '' 
       autoComplete="on"
       noValidate
     >
-      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="form-name" value={FORM_NAME} />
       <input type="hidden" name="gclid" value={formData.gclid} />
       <p hidden>
         <label>
