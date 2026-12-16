@@ -67,6 +67,12 @@ const ContactForm = () => {
           form_name: 'contact',
           form_data: { ...formData }
         });
+        // Ajout tracking (2026-12-16) : event dédié, déclencheur GTM des conversions LP.
+        window.dataLayer.push({
+          event: 'lp_form_success',
+          form_name: 'contact',
+          form_data: { ...formData }
+        });
       }
 
       setIsSubmitted(true);
