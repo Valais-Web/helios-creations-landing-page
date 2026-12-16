@@ -51,6 +51,19 @@
       <input type="text" name="gclid" />
       <input name="bot-field" />
     </form>
+    <!-- Formulaire de la nouvelle page /pergola (notification email Netlify, sans Zapier) -->
+    <form name="contact-pergola" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact-pergola" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="postal_code" />
+      <input type="text" name="callback_time" />
+      <textarea name="message"></textarea>
+      <input type="text" name="form_location" />
+      <input type="text" name="gclid" />
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
