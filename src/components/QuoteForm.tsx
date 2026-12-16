@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { CheckCircle, Loader2, ShieldCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-// DataLayer for analytics — un seul event `form_submit`
+// DataLayer for analytics — un seul event `lp_form_success`
 declare global {
   interface Window {
     dataLayer: any[];
@@ -105,8 +105,11 @@ const QuoteForm = ({ variant = 'full', formLocation = 'default', className = '' 
       // 2. DataLayer — UN SEUL event unifié
       if (typeof window !== 'undefined') {
         if (!window.dataLayer) window.dataLayer = [];
+        // Nom d'event propre à nos LP. `form_submit` est aussi émis automatiquement par la
+        // balise Google à chaque tentative d'envoi (même invalide), ce qui déclenchait de
+        // fausses conversions. Cet event n'est poussé qu'après l'acceptation par Netlify.
         window.dataLayer.push({
-          event: 'form_submit',
+          event: 'lp_form_success',
           form_name: FORM_NAME,
           form_location: formLocation,
           form_variant: variant,
