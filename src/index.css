@@ -118,6 +118,19 @@ All colors MUST be HSL.
     font-family: 'Rubik', sans-serif;
   }
 
+  /* Boutons de l'ancienne landing page (variante A). Styles d'origine, figés. */
+  .btn-helios-legacy {
+    @apply px-14 py-5 uppercase font-medium tracking-wider transition-all duration-300;
+    @apply bg-secondary text-foreground hover:bg-primary hover:text-primary-foreground;
+    border-radius: 0;
+  }
+
+  .btn-helios-cta-legacy {
+    @apply px-14 py-5 uppercase font-medium tracking-wider transition-all duration-300;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg hover:scale-105;
+    border-radius: 0;
+  }
+
   /* Unified CTA — orange, une seule identité visuelle pour toutes les actions */
   .btn-helios,
   .btn-helios-cta {
