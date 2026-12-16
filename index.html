@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,7 @@
 
     <meta name="author" content="Valais Web" />
 
-    <meta property="og:title" content="1f92c6e2-4616-4e82-9a99-f70c038e830e" />
+    <meta property="og:title" content="Pergolas bioclimatiques | Hélios Créations SA" />
     <meta property="og:description" content="Hélios Créations Landing Page by Valais Web" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="" />
@@ -48,6 +48,19 @@
       <input type="text" name="postal_code" />
       <input type="text" name="callback_time" />
       <textarea name="message"></textarea>
+      <input type="text" name="gclid" />
+      <input name="bot-field" />
+    </form>
+    <!-- Formulaire de la nouvelle page /pergola (notification email Netlify, sans Zapier) -->
+    <form name="contact-pergola" netlify netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact-pergola" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="postal_code" />
+      <input type="text" name="callback_time" />
+      <textarea name="message"></textarea>
+      <input type="text" name="form_location" />
       <input type="text" name="gclid" />
       <input name="bot-field" />
     </form>

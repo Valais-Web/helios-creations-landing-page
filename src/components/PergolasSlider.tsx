@@ -7,7 +7,24 @@ import pergola3 from '/lovable-uploads/eee61c12-e6e9-410c-b5e5-6ddb11789e50.png'
 import pergola4 from '/lovable-uploads/d59cdf9c-cdae-48d3-82b8-6c96ba90f380.png';
 
 const PergolasSlider = () => {
-  const images = [pergola1, pergola2, pergola3, pergola4];
+  const images = [
+    { src: '/lovable-uploads/realisation-pergola-blanche-piscine.jpg', alt: 'Pergola bioclimatique blanche au bord d\'une piscine, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-vitree-terrasse-bois.jpg', alt: 'Pergola bioclimatique vitrée sur terrasse bois, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-salon-stores-zip.jpg', alt: 'Pergola bioclimatique avec stores latéraux et salon d\'extérieur, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-facade-bois.jpg', alt: 'Pergola bioclimatique adossée à une façade bois, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-anthracite-bardage-bois.jpg', alt: 'Pergola bioclimatique anthracite avec bardage bois, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-vitree-montagne.jpg', alt: 'Pergola bioclimatique avec parois vitrées, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-maison-moderne.jpg', alt: 'Pergola bioclimatique sur une maison contemporaine, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-toit-terrasse-lac.jpg', alt: 'Pergola bioclimatique sur toit-terrasse avec vue lac, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-store-lateral.jpg', alt: 'Pergola bioclimatique avec store latéral, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-blanche-maison.jpg', alt: 'Pergola bioclimatique adossée à une maison, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-pergola-anthracite-jardin.jpg', alt: 'Pergola bioclimatique anthracite dans un jardin, réalisation Hélios Créations' },
+    { src: '/lovable-uploads/realisation-toiture-vitree-spa.jpg', alt: 'Toiture vitrée pour spa sur terrasse bois, réalisation Hélios Créations' },
+    { src: pergola1, alt: 'Pergola bioclimatique Hélios Créations' },
+    { src: pergola2, alt: 'Pergola bioclimatique Hélios Créations' },
+    { src: pergola3, alt: 'Pergola bioclimatique Hélios Créations' },
+    { src: pergola4, alt: 'Pergola bioclimatique Hélios Créations' },
+  ];
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const nextSlide = () => {
@@ -32,7 +49,8 @@ const PergolasSlider = () => {
     for (let i = 0; i < 3; i++) {
       const index = (currentIndex + i) % images.length;
       result.push({
-        src: images[index],
+        src: images[index].src,
+        alt: images[index].alt,
         index: index
       });
     }
@@ -59,8 +77,10 @@ const PergolasSlider = () => {
           <div className="md:hidden flex justify-center">
             <div className="w-full max-w-sm h-48 relative overflow-hidden rounded-2xl shadow-lg">
               <img 
-                src={images[currentIndex]} 
-                alt={`Pergola réalisation ${currentIndex + 1}`}
+                src={images[currentIndex].src} 
+                alt={images[currentIndex].alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover" 
               />
             </div>
@@ -77,7 +97,9 @@ const PergolasSlider = () => {
               >
                 <img 
                   src={image.src} 
-                  alt={`Pergola réalisation ${image.index + 1}`}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover" 
                 />
               </div>
